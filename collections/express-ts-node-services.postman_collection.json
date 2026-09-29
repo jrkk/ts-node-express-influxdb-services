@@ -445,6 +445,172 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Metrics",
+      "description": "InfluxDB-backed time-series metrics endpoints",
+      "item": [
+        {
+          "name": "Write Metric",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"measurement\": \"cpu_usage\",\n  \"tags\": {\n    \"host\": \"server-1\"\n  },\n  \"fields\": {\n    \"value\": 42.5\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/metrics",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "{{api_prefix}}",
+                "metrics"
+              ]
+            },
+            "description": "Write a metric point (measurement, optional tags, fields, optional timestamp) to InfluxDB"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"measurement\": \"cpu_usage\",\n  \"tags\": {\n    \"host\": \"server-1\"\n  },\n  \"fields\": {\n    \"value\": 42.5\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/metrics",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "{{api_prefix}}",
+                    "metrics"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"Metric recorded\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Query Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}{{api_prefix}}/metrics?measurement=cpu_usage&range=-1h",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "{{api_prefix}}",
+                "metrics"
+              ],
+              "query": [
+                {
+                  "key": "measurement",
+                  "value": "cpu_usage",
+                  "description": "Measurement name to query"
+                },
+                {
+                  "key": "range",
+                  "value": "-1h",
+                  "description": "Flux relative time range, e.g. -1h, -30m, -7d"
+                }
+              ]
+            },
+            "description": "Query metric points for a measurement over a time range from InfluxDB"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}{{api_prefix}}/metrics?measurement=cpu_usage&range=-1h",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "{{api_prefix}}",
+                    "metrics"
+                  ],
+                  "query": [
+                    {
+                      "key": "measurement",
+                      "value": "cpu_usage"
+                    },
+                    {
+                      "key": "range",
+                      "value": "-1h"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"_time\": \"2026-01-01T00:00:00.000Z\",\n      \"_measurement\": \"cpu_usage\",\n      \"host\": \"server-1\",\n      \"_field\": \"value\",\n      \"_value\": 42.5\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
     }
   ],
   "event": [

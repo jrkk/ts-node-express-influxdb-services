@@ -1,4 +1,5 @@
 import { connectDatabase } from '@/Config/Database.Config';
+import { connectInflux } from '@/Config/Influx.Config';
 
 /**
  * Bootstrap function to initialize the application
@@ -11,6 +12,10 @@ export const bootstrap = async (): Promise<void> => {
     // Initialize database connection
     await connectDatabase();
     console.log('[INFO] Database connection established successfully');
+
+    // Initialize InfluxDB connection
+    await connectInflux();
+    console.log('[INFO] InfluxDB connection established successfully');
 
     // Add any additional initialization logic here
     // Examples:

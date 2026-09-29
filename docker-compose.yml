@@ -13,8 +13,13 @@ services:
       - DB_NAME=express_db
       - DB_USERNAME=postgres
       - DB_PASSWORD=password
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=my-super-secret-influx-token
+      - INFLUX_ORG=my-org
+      - INFLUX_BUCKET=my-bucket
     depends_on:
       - postgres
+      - influxdb
     restart: unless-stopped
     networks:
       - app-network
@@ -33,8 +38,26 @@ services:
     networks:
       - app-network
 
+  influxdb:
+    image: influxdb:2.7-alpine
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=password123
+      - DOCKER_INFLUXDB_INIT_ORG=my-org
+      - DOCKER_INFLUXDB_INIT_BUCKET=my-bucket
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=my-super-secret-influx-token
+    ports:
+      - '8086:8086'
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    restart: unless-stopped
+    networks:
+      - app-network
+
 volumes:
   postgres_data:
+  influxdb_data:
 
 networks:
   app-network:

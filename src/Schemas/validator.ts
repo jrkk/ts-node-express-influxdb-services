@@ -8,6 +8,8 @@ import {
   errorResponseSchema,
   successResponseSchema,
   healthCheckResponseSchema,
+  writeMetricSchema,
+  metricsQuerySchema,
 } from './index';
 import { ValidationResult } from '@/Schemas/types';
 
@@ -21,6 +23,7 @@ class SchemaValidator {
       removeAdditional: true,
       useDefaults: true,
       coerceTypes: false,
+      allowUnionTypes: true,
     });
 
     // Add format validation for email, date-time, etc.
@@ -40,6 +43,10 @@ class SchemaValidator {
     this.validators.set('errorResponse', this.ajv.compile(errorResponseSchema));
     this.validators.set('successResponse', this.ajv.compile(successResponseSchema));
     this.validators.set('healthCheckResponse', this.ajv.compile(healthCheckResponseSchema));
+
+    // Metrics schemas
+    this.validators.set('writeMetric', this.ajv.compile(writeMetricSchema));
+    this.validators.set('metricsQuery', this.ajv.compile(metricsQuerySchema));
   }
 
   public validate(schemaName: string, data: unknown): ValidationResult {
@@ -94,6 +101,14 @@ class SchemaValidator {
 
   public validateHealthCheckResponse(data: unknown): ValidationResult {
     return this.validate('healthCheckResponse', data);
+  }
+
+  public validateWriteMetric(data: unknown): ValidationResult {
+    return this.validate('writeMetric', data);
+  }
+
+  public validateMetricsQuery(data: unknown): ValidationResult {
+    return this.validate('metricsQuery', data);
   }
 
   // Generic method to get a validator for custom use

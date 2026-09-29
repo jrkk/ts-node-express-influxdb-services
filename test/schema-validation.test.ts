@@ -159,6 +159,70 @@ describe('Schema Validation', () => {
     });
   });
 
+  describe('Metrics Schema Validation', () => {
+    describe('writeMetric validation', () => {
+      it('should validate a valid metric write request', () => {
+        const validMetric = {
+          measurement: 'cpu_usage',
+          tags: { host: 'server-1' },
+          fields: { value: 42.5 },
+        };
+
+        const result = schemaValidator.validateWriteMetric(validMetric);
+        expect(result.isValid).to.be.true;
+      });
+
+      it('should reject a request missing fields', () => {
+        const invalidMetric = {
+          measurement: 'cpu_usage',
+        };
+
+        const result = schemaValidator.validateWriteMetric(invalidMetric);
+        expect(result.isValid).to.be.false;
+        expect(result.errors).to.be.an('array');
+      });
+
+      it('should reject an invalid measurement name', () => {
+        const invalidMetric = {
+          measurement: 'invalid measurement!',
+          fields: { value: 1 },
+        };
+
+        const result = schemaValidator.validateWriteMetric(invalidMetric);
+        expect(result.isValid).to.be.false;
+      });
+    });
+
+    describe('metricsQuery validation', () => {
+      it('should validate a query with a measurement and range', () => {
+        const validQuery = {
+          measurement: 'cpu_usage',
+          range: '-6h',
+        };
+
+        const result = schemaValidator.validateMetricsQuery(validQuery);
+        expect(result.isValid).to.be.true;
+      });
+
+      it('should reject a query missing a measurement', () => {
+        const invalidQuery = {};
+
+        const result = schemaValidator.validateMetricsQuery(invalidQuery);
+        expect(result.isValid).to.be.false;
+      });
+
+      it('should reject an invalid range format', () => {
+        const invalidQuery = {
+          measurement: 'cpu_usage',
+          range: 'not-a-range',
+        };
+
+        const result = schemaValidator.validateMetricsQuery(invalidQuery);
+        expect(result.isValid).to.be.false;
+      });
+    });
+  });
+
   describe('Error Handling', () => {
     it('should throw error for unknown schema', () => {
       expect(() => {

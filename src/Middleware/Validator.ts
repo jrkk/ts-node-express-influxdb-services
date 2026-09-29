@@ -73,3 +73,5 @@ export const validateCreateUser = () => validateBody('createUser');
 export const validateUpdateUser = () => validateBody('updateUser');
 export const validateGetUserByIdParams = () => validateParams('getUserByIdParams');
 export const validatePaginationQuery = () => validateQuery('paginationQuery');
+export const validateWriteMetric = () => validateBody('writeMetric');
+export const validateMetricsQuery = () => validateQuery('metricsQuery');

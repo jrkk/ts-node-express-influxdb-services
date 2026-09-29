@@ -9,6 +9,7 @@ A production-ready boilerplate application built with Node.js, Express, and Type
 - **Language**: TypeScript
 - **ORM**: Sequelize
 - **Database**: PostgreSQL
+- **Time-Series Database**: InfluxDB
 - **Testing**: Mocha & Chai
 - **Process Management**: PM2
 - **Linting**: ESLint
@@ -70,17 +71,24 @@ DB_PORT=5432
 DB_NAME=express_db
 DB_USERNAME=postgres
 DB_PASSWORD=password
+INFLUX_URL=http://localhost:8086
+INFLUX_TOKEN=my-super-secret-influx-token
+INFLUX_ORG=my-org
+INFLUX_BUCKET=my-bucket
 ```
+
+> Running InfluxDB locally without Docker? Sign in to its UI, create an org/bucket, and generate an API token, then set `INFLUX_URL`, `INFLUX_ORG`, `INFLUX_BUCKET`, and `INFLUX_TOKEN` accordingly.
 
 ### 🐳 Docker Setup
 
-For a quick start with Docker (includes database):
+For a quick start with Docker (includes Postgres and InfluxDB):
 
 ```bash
 # Using Docker Compose (recommended)
 docker-compose up --build
 
 # The application will be available at http://localhost:3000
+# The InfluxDB UI will be available at http://localhost:8086
 ```
 
 📖 **For detailed Docker instructions, see [docs/docker.md](docs/docker.md)**
@@ -184,6 +192,31 @@ GET /api/health
 GET    /api/users      - Get all users
 GET    /api/users/:id  - Get user by ID
 POST   /api/users      - Create a new user
+```
+
+### Metrics (InfluxDB)
+
+```
+POST   /api/metrics     - Write a metric point (measurement, tags, fields, timestamp)
+GET    /api/metrics     - Query metric points (?measurement=xxx&range=-1h)
+```
+
+Example write:
+
+```bash
+curl -X POST http://localhost:3000/api/metrics \
+  -H "Content-Type: application/json" \
+  -d '{
+    "measurement": "cpu_usage",
+    "tags": { "host": "server-1" },
+    "fields": { "value": 42.5 }
+  }'
+```
+
+Example query:
+
+```bash
+curl "http://localhost:3000/api/metrics?measurement=cpu_usage&range=-1h"
 ```
 
 ## 🎨 Code Style

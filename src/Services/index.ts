@@ -5,3 +5,4 @@
 
 export { HealthService, HealthStatus } from './HealthService';
 export { UserService, CreateUserDto } from './UserService';
+export { MetricsService, WriteMetricDto, MetricRow, buildPoint } from './MetricsService';

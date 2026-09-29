@@ -58,6 +58,19 @@ export interface HealthCheckResponse {
   };
 }
 
+// Metrics-related types
+export interface WriteMetricRequest {
+  measurement: string;
+  tags?: Record<string, string>;
+  fields: Record<string, number | string | boolean>;
+  timestamp?: string;
+}
+
+export interface MetricsQuery {
+  measurement: string;
+  range?: string;
+}
+
 // Schema validation types
 export type SchemaType = 'body' | 'params' | 'query';
 

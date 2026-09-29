@@ -13,6 +13,12 @@ interface AppConfig {
     password: string;
     dialect: string;
   };
+  influx: {
+    url: string;
+    token: string;
+    org: string;
+    bucket: string;
+  };
 }
 
 export const config: AppConfig = {
@@ -25,5 +31,11 @@ export const config: AppConfig = {
     username: process.env.DB_USERNAME || 'postgres',
     password: process.env.DB_PASSWORD || 'password',
     dialect: 'postgres',
+  },
+  influx: {
+    url: process.env.INFLUX_URL || 'http://localhost:8086',
+    token: process.env.INFLUX_TOKEN || '',
+    org: process.env.INFLUX_ORG || 'my-org',
+    bucket: process.env.INFLUX_BUCKET || 'my-bucket',
   },
 };

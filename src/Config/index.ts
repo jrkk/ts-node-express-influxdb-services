@@ -5,3 +5,4 @@
 
 export { config } from './App.Config';
 export { connectDatabase } from './Database.Config';
+export { connectInflux, default as influxDB } from './Influx.Config';
