@@ -1,7 +1,7 @@
 {
-  "name": "express-ts-node-services",
+  "name": "ts-node-express-influxdb-services",
   "version": "1.0.0",
-  "description": "Boilerplate application with TypeScript and Express framework, fit for building RESTful APIs",
+  "description": "Boilerplate application with TypeScript, Express, Postgres, and InfluxDB for building RESTful APIs with time-series metrics",
   "main": "dist/Index.js",
   "scripts": {
     "dev": "nodemon --watch src --exec ts-node -r tsconfig-paths/register src/Index.ts",

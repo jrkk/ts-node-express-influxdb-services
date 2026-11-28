@@ -1,6 +1,6 @@
-# Express TypeScript Node Postgres Services
+# TS Node Express InfluxDB Services
 
-A production-ready boilerplate application built with Node.js, Express, and TypeScript. Perfect for building RESTful APIs with best practices and modern tooling.
+A production-ready boilerplate application built with Node.js, Express, and TypeScript, with PostgreSQL for relational data and InfluxDB for time-series metrics. Perfect for building RESTful APIs with best practices and modern tooling.
 
 ## 🚀 Tech Stack
 
@@ -18,7 +18,7 @@ A production-ready boilerplate application built with Node.js, Express, and Type
 ## 📁 Project Structure
 
 ```
-express-ts-node-services/
+ts-node-express-influxdb-services/
 ├── src/
 │   ├── Config/           # Application configuration files
 │   ├── Controller/       # Route controllers (business logic)
@@ -45,8 +45,8 @@ express-ts-node-services/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/jrkk/express-ts-node-services.git
-cd express-ts-node-services
+git clone https://github.com/jrkk/ts-node-express-influxdb-services.git
+cd ts-node-express-influxdb-services
 ```
 
 2. Install dependencies:
