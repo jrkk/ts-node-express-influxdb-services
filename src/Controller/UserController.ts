@@ -33,8 +33,8 @@ export const getUserById = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    // req.params.id is already validated by middleware
-    const userId = parseInt(req.params.id, 10);
+    // req.params.id is already validated by middleware to be a numeric string
+    const userId = parseInt(req.params.id as string, 10);
     const user = await userService.getUserById(userId);
     if (!user) {
       res.status(404).json({
